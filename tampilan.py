@@ -150,6 +150,18 @@ CSS = """
         display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--teal);
         color: #fff; font-weight: 800; align-items: center; justify-content: center; margin-bottom: 0.4rem;
     }
+
+    /* ---------- Sidebar: lebar tetap di layar lebar, teks menu tidak turun baris ---------- */
+    @media (min-width: 992px) {
+        section[data-testid="stSidebar"] { min-width: 300px !important; width: 300px !important; }
+    }
+    section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"] { padding: 0.35rem; }
+    section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"] button p {
+        white-space: nowrap; font-size: 0.88rem !important; overflow: hidden; text-overflow: ellipsis;
+    }
+    section[data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"] button {
+        padding: 0.45rem 0.6rem !important; justify-content: flex-start !important;
+    }
     </style>
 """
 
