@@ -23,6 +23,7 @@ from logika import (
     urutkan_transaksi,
     validasi_input,
     validasi_nama_kategori,
+    validasi_nominal,
 )
 from model import KATEGORI_DEFAULT, Pemasukan, Pengeluaran
 from penyimpanan import buat_data_contoh, ekspor_json, impor_json, inisialisasi_data
@@ -77,8 +78,15 @@ IKON_MENU = {
 
 # ================================================================== fungsi bantu / callback
 def rapikan_angka(kunci):
-    """Callback kolom angka: sisakan digit saja dan beri titik ribuan (25000 -> 25.000)."""
-    st.session_state[kunci] = format_angka_input(st.session_state[kunci])
+    """Callback kolom angka: beri titik ribuan hanya jika input valid (25000 -> 25.000).
+
+    Input yang tidak valid dibiarkan apa adanya supaya pesan galat muncul saat disimpan,
+    dan tidak diam-diam berubah (mis. 25.5 tidak boleh berubah jadi 255).
+    """
+    teks = st.session_state[kunci]
+    valid, _, _ = validasi_nominal(teks)
+    if valid:
+        st.session_state[kunci] = format_angka_input(teks)
 
 
 def pastikan_pilihan(kunci, pilihan):
