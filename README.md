@@ -4,7 +4,7 @@ Aplikasi pencatat keuangan dan pengingat anggaran untuk mahasiswa.
 Proyek Akhir Dasar-Dasar Pemrograman (DDP) - STT Terpadu Nurul Fikri.
 
 - **Tautan aplikasi:** https://dompetku-ddp.streamlit.app
-- **Repositori GitHub:** https://github.com/RusqiYudhaWastu/dompetkuDDP
+- **Repositori GitHub:** https://github.com/RusqiYudhaWastu/dompetku-ddp
 - **Video demo:** [isi tautan video demo]
 
 ## Masalah
