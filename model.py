@@ -229,6 +229,9 @@ class Dompet:
     def dari_dict(cls, data, kat_pengeluaran_default=None, kat_pemasukan_default=None):
         """Membangun kembali objek Dompet dari dictionary hasil baca JSON."""
         kat = data.get("kategori", {})
+        for nama_jenis in ("Pengeluaran", "Pemasukan"):
+            if nama_jenis in kat and not isinstance(kat[nama_jenis], list):
+                raise ValueError("Daftar kategori harus berupa list.")
         dompet = cls(
             kat.get("Pengeluaran", kat_pengeluaran_default),
             kat.get("Pemasukan", kat_pemasukan_default),
@@ -239,7 +242,11 @@ class Dompet:
 
         for item in data.get("transaksi", []):
             jenis = item.get("Jenis")
+            if jenis not in ("Pemasukan", "Pengeluaran"):
+                raise ValueError("Jenis transaksi tidak dikenal.")
             nominal = int(item.get("Nominal", 0))
+            if nominal <= 0:
+                raise ValueError("Nominal harus lebih dari 0.")
             kategori = item.get("Kategori", KATEGORI_DEFAULT)
             keterangan = item.get("Keterangan", "")
             tgl_str = item.get("Tanggal")

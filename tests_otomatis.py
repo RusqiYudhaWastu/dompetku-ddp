@@ -31,7 +31,8 @@ def test_validasi_nominal_benar():
 
 
 def test_validasi_nominal_salah():
-    for teks in ["", "   ", "abc", "-5000", "0", "nan", "inf", "1e5", "12,5", "10.5a"]:
+    for teks in ["", "   ", "abc", "-5000", "0", "nan", "inf", "1e5", "12,5", "10.5a",
+                  "25.5", "1.2.3", "25..000", "1000.000"]:
         valid, pesan, nominal = validasi_nominal(teks)
         assert valid is False and nominal == 0 and pesan != "OK", teks
     assert validasi_nominal("0")[1] == "Nominal harus lebih dari 0."
@@ -162,7 +163,16 @@ def test_data_contoh_dan_json():
 
 
 def test_impor_json_tidak_valid():
-    for teks in ["bukan json", "[]", '{"transaksi": [{"Nominal": null}]}', '{"transaksi": [{"Tanggal": "kemarin"}]}']:
+    kasus = [
+        "bukan json",
+        "[]",
+        '{"transaksi": [{"Nominal": null}]}',
+        '{"transaksi": [{"Tanggal": "kemarin"}]}',
+        '{"transaksi": [{"Jenis": "Pemasukan", "Nominal": -5, "Tanggal": "2026-12-01"}]}',
+        '{"transaksi": [{"Jenis": "Lain", "Nominal": 100, "Tanggal": "2026-12-01"}]}',
+        '{"kategori": {"Pengeluaran": "abc"}}',
+    ]
+    for teks in kasus:
         try:
             impor_json(teks)
             assert False, teks

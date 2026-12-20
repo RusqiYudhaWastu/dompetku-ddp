@@ -34,7 +34,18 @@ def validasi_nominal(nominal_teks):
     teks = str(nominal_teks).strip().lower()
     if teks.startswith("rp"):
         teks = teks[2:]
-    teks = teks.replace(" ", "").replace(".", "")  # buang spasi dan titik ribuan
+    teks = teks.replace(" ", "")  # buang spasi
+
+    # Titik hanya boleh sebagai pemisah ribuan: 1-3 digit di depan, lalu kelompok 3 digit
+    if "." in teks:
+        bagian = teks.split(".")
+        pola_ok = 1 <= len(bagian[0]) <= 3
+        for b in bagian[1:]:
+            if len(b) != 3:
+                pola_ok = False
+        if not pola_ok:
+            return False, "Titik hanya boleh sebagai pemisah ribuan (contoh: 25.000).", 0
+        teks = teks.replace(".", "")
     if teks == "":
         return False, "Nominal tidak boleh kosong.", 0
     if not (teks.isascii() and teks.isdigit()):
