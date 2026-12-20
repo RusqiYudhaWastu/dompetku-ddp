@@ -54,7 +54,7 @@ python tests_otomatis.py
 |---|---|
 | `app.py` | Antarmuka Streamlit (hanya tampilan, navigasi, callback, dan pemanggilan fungsi) |
 | `model.py` | Class `Transaksi`, `Pemasukan`, `Pengeluaran`, `Dompet` |
-| `logika.py` | Fungsi validasi, status anggaran, filter, rekursif, porsi, saran harian, format |
+| `logika.py` | Fungsi validasi, anggaran, filter, rekursif, porsi, saran harian, format |
 | `penyimpanan.py` | Kategori dasar, data awal dan data contoh, serta ekspor/impor JSON |
 | `tampilan.py` | CSS, ikon SVG, dan potongan HTML (tanpa logika perhitungan) |
 | `requirements.txt` | Daftar dependensi (`streamlit>=1.40,<1.50`) |
@@ -109,8 +109,8 @@ python tests_otomatis.py
 - RPS Dasar-Dasar Pemrograman KMIE11002TI, STT Terpadu Nurul Fikri, 2026
 
 ## Penggunaan AI
-Asisten AI (Claude, Anthropic) digunakan untuk:
-- membantu memahami konsep dan menyusun kerangka kode awal (`model.py`, `logika.py`, `app.py`);
-- mengganti ikon emoji dengan ikon Material/SVG, merapikan struktur kode (memisahkan `tampilan.py` dan memindahkan logika dari `app.py` ke `logika.py`), serta menyusun `tests_otomatis.py`, draf README, dan draf laporan.
+Asisten AI digunakan untuk:
+- **Claude (Anthropic):** membantu memahami konsep dan menyusun kerangka kode awal (`model.py`, `logika.py`, `app.py`); mengganti ikon emoji dengan ikon Material/SVG; merapikan struktur kode (memisahkan `tampilan.py` dan memindahkan logika dari `app.py` ke `logika.py`); memperbaiki validasi nominal dan validasi impor JSON; serta menyusun `tests_otomatis.py`, draf README, dan draf laporan.
+- **Gemini Helium (Google):** mengaudit, merapikan struktur tabel dan potongan kode, serta memperbarui laporan akhir dan kasus uji manual.
 
 Seluruh anggota telah membaca dan dapat menjelaskan setiap bagian kode.
