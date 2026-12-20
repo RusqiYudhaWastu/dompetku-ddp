@@ -113,4 +113,3 @@ Asisten AI digunakan untuk:
 - **Claude (Anthropic):** membantu memahami konsep dan menyusun kerangka kode awal (`model.py`, `logika.py`, `app.py`); mengganti ikon emoji dengan ikon Material/SVG; merapikan struktur kode (memisahkan `tampilan.py` dan memindahkan logika dari `app.py` ke `logika.py`); memperbaiki validasi nominal dan validasi impor JSON; serta menyusun `tests_otomatis.py`, draf README, dan draf laporan.
 - **Gemini Helium (Google):** mengaudit, merapikan struktur tabel dan potongan kode, serta memperbarui laporan akhir dan kasus uji manual.
 
-Seluruh anggota telah membaca dan dapat menjelaskan setiap bagian kode.
