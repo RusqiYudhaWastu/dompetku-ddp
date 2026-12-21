@@ -34,7 +34,7 @@ Fitur pendukung:
 4. Menu **Target Anggaran**: atur batas belanja per kategori dan pantau statusnya.
 5. Menu **Saran Harian**: isi sisa hari untuk melihat batas belanja aman.
 
-> Data disimpan di `st.session_state`, jadi hanya berlaku selama sesi browser dan tidak dibagikan
+> Data disimpan di `st.session_s tate`, jadi hanya berlaku selama sesi browser dan tidak dibagikan
 > ke pengunjung lain. Setiap sesi baru dimulai dengan data contoh (fiktif). Gunakan
 > **Backup & Reset Data** di sidebar untuk mengunduh data dan memulihkannya nanti.
 
