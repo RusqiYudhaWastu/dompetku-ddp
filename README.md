@@ -5,7 +5,7 @@ Proyek Akhir Dasar-Dasar Pemrograman (DDP) - STT Terpadu Nurul Fikri.
 
 - **Tautan aplikasi:** https://dompetku-ddp.streamlit.app
 - **Repositori GitHub:** https://github.com/RusqiYudhaWastu/dompetku-ddp
-- **Video demo:** [isi tautan video demo]
+- **Video demo:** https://drive.google.com/file/d/1Rs87jEZ_QF_rLAHctDDXdPRvSailBcdq/view?usp=drivesdk
 
 ## Masalah
 Mahasiswa sering kehabisan uang saku sebelum akhir bulan tanpa tahu ke mana uangnya pergi, karena
