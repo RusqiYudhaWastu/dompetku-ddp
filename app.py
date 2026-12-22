@@ -610,16 +610,21 @@ elif menu_aktif == "Saran Harian":
     else:
         with st.container(border=True):
             st.subheader("Simulasi batas belanja per hari")
-            st.caption("Isi berapa hari lagi sampai pemasukan berikutnya, hasilnya langsung muncul.")
+            st.caption("Isi berapa lama lagi sampai pemasukan berikutnya (hari, minggu, atau bulan), hasilnya langsung muncul.")
 
-            col_input, _ = st.columns([1, 1.5])
-            hari = col_input.number_input(
-                "Berapa hari lagi sampai uang saku berikutnya?",
+            col_satuan, col_input, _ = st.columns([1, 1.5, 1.5])
+            satuan = col_satuan.selectbox("Satuan waktu", ["Hari", "Minggu", "Bulan"])
+            # dictionary: satuan -> (pengali ke hari, batas maksimal, nilai awal)
+            aturan_satuan = {"Hari": (1, 365, 10), "Minggu": (7, 52, 2), "Bulan": (30, 12, 1)}
+            pengali, maksimal, awal = aturan_satuan[satuan]
+            jumlah = col_input.number_input(
+                f"Berapa {satuan.lower()} lagi sampai uang saku berikutnya?",
                 min_value=1,
-                max_value=31,
-                value=10,
+                max_value=maksimal,
+                value=awal,
                 step=1,
             )
+            hari = jumlah * pengali
             pengeluaran_bulan = hanya_pengeluaran(dompet.ambil(bulan_ini))
             rata = hitung_rata_harian(pengeluaran_bulan)
             batas_harian, status_saran = hitung_batas_harian(saldo, int(hari), rata)
