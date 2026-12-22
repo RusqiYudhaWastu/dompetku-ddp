@@ -623,8 +623,14 @@ elif menu_aktif == "Saran Harian":
                 max_value=maksimal,
                 value=awal,
                 step=1,
+                help="Batas maksimal: 365 hari, 52 minggu, atau 12 bulan (1 minggu = 7 hari, 1 bulan = 30 hari).",
             )
             hari = jumlah * pengali
+            st.caption(
+                f"Batas pilihan: maksimal {maksimal} {satuan.lower()} "
+                f"(sekitar 1 tahun). Hitungan saat ini: {jumlah} {satuan.lower()} = {hari} hari. "
+                "Catatan: 1 minggu dihitung 7 hari dan 1 bulan dihitung 30 hari."
+            )
             pengeluaran_bulan = hanya_pengeluaran(dompet.ambil(bulan_ini))
             rata = hitung_rata_harian(pengeluaran_bulan)
             batas_harian, status_saran = hitung_batas_harian(saldo, int(hari), rata)
