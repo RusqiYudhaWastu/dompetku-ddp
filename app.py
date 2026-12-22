@@ -85,7 +85,16 @@ def rapikan_angka(kunci):
     """
     teks = st.session_state[kunci]
     valid, _, _ = validasi_nominal(teks)
-    if valid:
+    # Angka yang sudah bertitik lalu diedit (mis. 40.000 + satu nol = 40.0000) tetap dirapikan
+    # ulang jika tiap kelompok setelah titik berisi minimal 3 digit. Pola seperti 25.5 atau
+    # 1.2.3 bukan hasil edit ribuan, jadi dibiarkan agar pesan galat tetap muncul.
+    bagian = str(teks).strip().lower().replace("rp", "", 1).replace(" ", "").split(".")
+    diedit_ribuan = (
+        len(bagian) > 1
+        and bagian[0].isascii() and bagian[0].isdigit()
+        and all(b.isascii() and b.isdigit() and len(b) >= 3 for b in bagian[1:])
+    )
+    if valid or diedit_ribuan:
         st.session_state[kunci] = format_angka_input(teks)
 
 
